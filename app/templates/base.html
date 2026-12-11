@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PromptHub</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header><div>
+    <a class="logo" href="/">PromptHub</a>
+    <a href="/prompts">Каталог</a><a href="/prompts?mine=true">Мои</a>
+    <a href="/prompts/new">Новый промпт</a><a href="/builder">Конструктор</a>
+    {% if user %}<span class="who">{{ user.email }}</span>{% else %}<a href="/login">Войти</a>{% endif %}
+  </div></header>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

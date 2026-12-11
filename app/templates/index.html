@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="hero">
+    <div>
+      <h1>Промпты, которые не теряются</h1>
+      <p>Собирай из блоков, сохраняй версии и прокачивай локальной нейросетью.</p>
+      {% if user %}
+        <a class="button lime" href="/builder">Открыть конструктор</a>
+        <a class="button second" href="/prompts/new">Создать промпт</a>
+      {% else %}
+        <a class="button lime" href="/register">Зарегистрироваться</a>
+        <a class="button second" href="/login">Войти</a>
+      {% endif %}
+    </div>
+    <div class="stack" aria-hidden="true">
+      <span>Цель: учебный пример</span><span>Стек: FastAPI, pytest</span>
+      <span>Ограничения: без eval</span><span>Ответ: код и тесты</span>
+    </div>
+  </div>
+  {% if user %}
+    <p></p><form method="post" action="/logout"><button class="second">Выйти</button></form>
+  {% endif %}
+  <p class="muted"><a href="/docs">Документация API</a> и <a href="/health">проверка состояния</a></p>
+{% endblock %}

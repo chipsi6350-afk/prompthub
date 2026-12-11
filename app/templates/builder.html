@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Конструктор промпта</h2>
+  <p>Заполните нужные поля. Результат откроется в редакторе, где его можно сохранить.</p>
+  <form method="post" action="/builder">
+    <div class="blocks">
+    {% for key, title in sections %}
+      <div class="block">
+      <label for="{{ key }}">{{ title }}</label>
+      <textarea id="{{ key }}" name="{{ key }}" rows="3" maxlength="3000"></textarea>
+      </div>
+    {% endfor %}
+    </div>
+    <button>Собрать промпт</button>
+  </form>
+{% endblock %}

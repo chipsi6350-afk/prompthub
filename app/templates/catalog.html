@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>{{ "Мои промпты" if mine else "Каталог" }}</h2>
+  <form method="get" action="/prompts">
+    <label for="q">Поиск по названию, тексту и тегам</label>
+    <div class="search">
+    <input id="q" name="q" value="{{ q }}" maxlength="200">
+    {% if mine %}<input type="hidden" name="mine" value="true">{% endif %}
+    <button>Найти</button>
+    </div>
+  </form>
+  {% if tag %}<p>Тег: <strong>{{ tag }}</strong> · <a href="/prompts">сбросить</a></p>{% endif %}
+  <ul class="list">
+    {% for item in items %}
+      <li>
+        <a href="/prompts/{{ item.id }}">{{ item.title }}</a>
+        {% if not item.is_public %}<span class="tag">приватный</span>{% endif %}
+        {% for name in item.tags.split(",") if name %}
+          <a class="tag" href="/prompts?tag={{ name|urlencode }}">#{{ name }}</a>
+        {% endfor %}
+      </li>
+    {% else %}
+      <li>Ничего не найдено.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

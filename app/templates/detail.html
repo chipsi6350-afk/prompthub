@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>{{ prompt.title }}</h2>
+  <p>{{ "Публичный" if prompt.is_public else "Приватный" }}
+    {% for name in prompt.tags.split(",") if name %}
+      <a class="tag" href="/prompts?tag={{ name|urlencode }}">#{{ name }}</a>
+    {% endfor %}
+  </p>
+  <p>Версия {{ version.number }} от {{ version.created_at.strftime("%d.%m.%Y %H:%M") }} UTC</p>
+  <pre id="body">{{ version.body }}</pre>
+  <button type="button" id="copy">Копировать</button>
+  <script>
+    document.getElementById("copy").addEventListener("click", async (event) => {
+      await navigator.clipboard.writeText(document.getElementById("body").textContent);
+      event.target.textContent = "Скопировано";
+    });
+  </script>
+  <h3>История версий</h3>
+  <ul>
+    {% for item in prompt.versions %}
+      <li><a href="/prompts/{{ prompt.id }}?v={{ item.number }}">Версия {{ item.number }}</a></li>
+    {% endfor %}
+  </ul>
+  {% if is_author %}
+    <p><a href="/prompts/{{ prompt.id }}/edit">Редактировать</a></p>
+    <form method="post" action="/prompts/{{ prompt.id }}/delete"
+          onsubmit="return confirm('Удалить промпт со всеми версиями?')">
+      <button>Удалить</button>
+    </form>
+  {% endif %}
+{% endblock %}

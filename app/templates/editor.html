@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Редактор промпта</h2>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  {% if changes is not none %}
+    <div class="note">
+      <strong>Вариант модели подставлен в поле. Он не сохранён: проверьте текст.</strong>
+      <ul>{% for item in changes %}<li>{{ item }}</li>{% endfor %}</ul>
+      <details><summary>Исходный текст</summary><pre>{{ original }}</pre></details>
+    </div>
+  {% endif %}
+  <form class="panel" method="post" action="{{ action }}">
+    <label for="title">Название</label>
+    <input id="title" name="title" required maxlength="200" value="{{ form.title }}">
+    <label for="body">Текст промпта</label>
+    <textarea id="body" name="body" rows="14" required maxlength="20000">{{ form.body }}</textarea>
+    <label for="tags">Теги через запятую</label>
+    <input id="tags" name="tags" value="{{ form.tags }}">
+    <p><label><input class="check" type="checkbox" name="is_public" value="on"
+        {% if form.is_public %}checked{% endif %}> Виден всем</label></p>
+    <input type="hidden" name="prompt_id" value="{{ action.removeprefix('/prompts').strip('/') }}">
+    <button>Сохранить</button>
+    <button class="second" formaction="/improve" formnovalidate>Улучшить моделью</button>
+  </form>
+{% endblock %}
